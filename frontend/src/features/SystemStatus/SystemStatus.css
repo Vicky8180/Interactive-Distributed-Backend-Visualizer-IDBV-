@@ -1,0 +1,44 @@
+.system-status {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.config-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.config-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: #0f1419;
+  border-radius: 4px;
+}
+
+.config-label {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.config-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.config-badge.enabled {
+  background-color: rgba(0, 255, 136, 0.1);
+  border: 1px solid #00ff88;
+  color: #00ff88;
+}
+
+.config-badge.disabled {
+  background-color: rgba(128, 128, 128, 0.1);
+  border: 1px solid #666;
+  color: #999;
+}

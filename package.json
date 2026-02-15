@@ -1,0 +1,34 @@
+{
+  "name": "internal-visuals",
+  "version": "1.0.0",
+  "description": "Interactive Distributed Backend Visualizer - A real distributed system with live visualization",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "packages/*",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
+    "clean": "turbo run clean",
+    "docker:up": "cd infrastructure/docker && docker-compose up",
+    "docker:down": "cd infrastructure/docker && docker-compose down",
+    "docker:build": "cd infrastructure/docker && docker-compose build",
+    "db:migrate": "node tools/migrate.js",
+    "db:seed": "node tools/seed.js",
+    "setup": "node tools/setup-dev.js"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.5",
+    "turbo": "^1.12.4"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}

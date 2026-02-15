@@ -1,0 +1,10 @@
+{
+  "name": "@shared/metrics",
+  "version": "1.0.0",
+  "description": "Shared metrics collection utilities",
+  "main": "src/index.js",
+  "dependencies": {},
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

@@ -1,0 +1,501 @@
+Product Requirements Document (PRD)
+Product Name
+
+Interactive Distributed Backend Visualizer (IDBV)
+
+1. Purpose
+
+The purpose of this project is to build a real distributed backend system that can:
+
+Handle high concurrency
+
+Process high request volumes
+
+Demonstrate database contention
+
+Demonstrate caching benefits
+
+Demonstrate queue-based processing
+
+Demonstrate replication and sharding
+
+Provide real-time visualization of system behavior in the browser
+
+The frontend will act as a live visual interface of the backend, allowing users to:
+
+Adjust system parameters
+
+Generate traffic
+
+Observe system behavior in real time
+
+2. Goals
+
+The system must allow users to:
+
+Adjust traffic and concurrency levels
+
+Observe how requests flow through backend services
+
+Observe performance bottlenecks
+
+Observe database behavior under load
+
+Observe queue buildup and processing
+
+Observe cache effectiveness
+
+Observe scaling effects
+
+All observations must be based on real backend execution.
+
+3. Target Users
+Primary Users
+
+Recruiters and hiring managers
+Goal: Understand backend architecture visually
+
+Secondary Users
+
+Engineers
+Goal: Evaluate system design and scalability skills
+
+4. Scope
+
+The system will include:
+
+A real backend capable of handling load
+
+A load generator
+
+Multiple services
+
+A real database
+
+A cache layer
+
+A queue system
+
+A metrics service
+
+A visualization dashboard
+
+5. System Overview
+
+System components:
+
+Load Generator
+
+API Gateway
+
+Application Service
+
+Cache Layer
+
+Queue System
+
+Worker Service
+
+Database Cluster
+
+Metrics Service
+
+Visualization Dashboard
+
+All components must be real and functional.
+
+6. Functional Requirements
+6.1 Traffic Control
+
+The UI must allow users to control:
+
+Requests per second
+
+Concurrent users
+
+Duration of load
+
+Start/stop load generation
+
+Backend must generate real traffic accordingly.
+
+6.2 Parameter Adjustment
+
+Users must be able to toggle:
+
+Cache ON/OFF
+
+Queue ON/OFF
+
+Sharding ON/OFF
+
+Replication ON/OFF
+
+Number of service instances
+
+Backend must dynamically respond to these changes.
+
+6.3 Request Flow Visualization
+
+UI must display:
+
+Requests entering the system
+
+Requests being processed
+
+Requests queued
+
+Requests hitting cache
+
+Requests going to database
+
+All visualization must reflect real backend activity.
+
+6.4 Concurrency Demonstration
+
+System must:
+
+Allow multiple requests to update the same resource
+
+Demonstrate transaction conflicts
+
+Show retry behavior
+
+Metrics must include:
+
+Lock conflicts
+
+Retry counts
+
+Successful writes
+
+6.5 Database Behavior Visualization
+
+UI must show:
+
+Query latency
+
+Active connections
+
+Read vs write distribution
+
+Shard usage
+
+Index usage comparison
+
+6.6 Queue Processing Visualization
+
+UI must show:
+
+Queue length
+
+Processing rate
+
+Worker utilization
+
+6.7 Cache Visualization
+
+UI must show:
+
+Cache hit ratio
+
+Cache latency
+
+Cache memory usage
+
+6.8 Scaling Demonstration
+
+Users must be able to:
+
+Increase service instances
+
+Observe latency changes
+
+Observe throughput changes
+
+6.9 Fault Simulation
+
+Users must be able to:
+
+Stop a service
+
+Observe system recovery behavior
+
+7. Backend Requirements
+7.1 API Gateway
+
+Responsibilities:
+
+Accept requests
+
+Route traffic
+
+Rate limiting
+
+Logging
+
+Metrics:
+
+Requests per second
+
+Error rate
+
+7.2 Application Service
+
+Responsibilities:
+
+Handle business logic
+
+Execute transactions
+
+Use cache
+
+Send jobs to queue
+
+Metrics:
+
+Response time
+
+Lock conflicts
+
+7.3 Load Generator
+
+Responsibilities:
+
+Generate concurrent requests
+
+Control request rate
+
+Report latency and error rates
+
+7.4 Queue Workers
+
+Responsibilities:
+
+Process background jobs
+
+Retry failed jobs
+
+Metrics:
+
+Jobs/sec
+
+Failures/sec
+
+7.5 Cache Layer
+
+Responsibilities:
+
+Store frequently accessed data
+
+Reduce database reads
+
+Metrics:
+
+Hit ratio
+
+Miss ratio
+
+7.6 Database Cluster
+
+Responsibilities:
+
+Store transactional data
+
+Demonstrate indexing
+
+Demonstrate partitioning
+
+Demonstrate sharding
+
+Demonstrate replication
+
+Metrics:
+
+Query latency
+
+Connections
+
+Throughput
+
+7.7 Metrics Service
+
+Responsibilities:
+
+Aggregate metrics from services
+
+Provide WebSocket stream to UI
+
+8. Frontend Requirements
+8.1 Dashboard
+
+Dashboard must include:
+
+System architecture diagram
+
+Traffic control panel
+
+Metrics graphs
+
+Component status panels
+
+8.2 Architecture Visualization
+
+UI must display:
+
+Users
+Gateway
+Services
+Cache
+Queue
+Workers
+Database cluster
+
+Requests must be visually represented.
+
+8.3 Real-Time Updates
+
+UI must update:
+
+Every second or faster
+
+Using WebSockets
+
+9. Non-Functional Requirements
+Performance
+
+System must sustain:
+
+Thousands of concurrent requests locally
+
+Reliability
+
+System must:
+
+Avoid duplicate writes
+
+Retry transient failures
+
+Observability
+
+System must:
+
+Log events
+
+Expose metrics
+
+Provide health checks
+
+10. API Requirements
+
+POST /generate-load
+POST /stop-load
+GET /metrics
+GET /health
+
+WebSocket:
+Real-time metrics stream
+
+11. Data Model
+
+Core tables:
+
+Users
+Resources
+Transactions
+
+Indexes must be implemented.
+
+Partitioning must be demonstrated.
+
+12. Metrics to Track
+
+System metrics:
+
+Requests/sec
+
+Latency
+
+Error rate
+
+Application metrics:
+
+Cache hit ratio
+
+Queue length
+
+DB query time
+
+Lock conflicts
+
+13. Testing Requirements
+
+System must be tested under:
+
+Concurrent writes
+
+High request rates
+
+Cache disabled vs enabled
+
+Sharding disabled vs enabled
+
+Results must be documented.
+
+14. Success Criteria
+
+Project is successful if:
+
+Backend handles concurrent traffic reliably
+
+UI visualizes real backend behavior
+
+Scaling effects are visible
+
+Metrics are real
+
+Documentation explains architecture clearly
+
+15. Risks
+
+Possible issues:
+
+High CPU usage locally
+
+DB bottlenecks
+
+Load generator limits
+
+Mitigation:
+
+Use batching
+
+Use multiple worker processes
+
+16. Deliverables
+
+Final project must include:
+
+Source code
+
+Architecture diagram
+
+Performance benchmark
+
+Demo video
+
+Documentation
+
+17. Expected Outcome
+
+This project should demonstrate:
+
+Real backend engineering
+
+Distributed system fundamentals
+
+Concurrency control
+
+Observability
+
+Performance tuning

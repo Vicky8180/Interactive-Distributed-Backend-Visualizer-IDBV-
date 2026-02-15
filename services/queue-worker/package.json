@@ -1,0 +1,23 @@
+{
+  "name": "@services/queue-worker",
+  "version": "1.0.0",
+  "description": "Queue Worker - Background job processing",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.1",
+    "@shared/queue": "*",
+    "@shared/database": "*",
+    "@shared/logger": "*",
+    "@shared/metrics": "*",
+    "@shared/config": "*"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3",
+    "jest": "^29.7.0"
+  }
+}
